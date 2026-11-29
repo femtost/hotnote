@@ -100,13 +100,18 @@ function addEvents(){
     if (ele.attr("tm-onclick-added") != null) return;
 
     ele.on("click",event=>{
-        event.target.value = "\x20";
+        if (!event.target.value.trim().startsWith("["))
+            event.target.value = "\x20";
     });
     ele.attr("tm-onclick-added","yes"); // Once only
 }
 
 // Main
 function additionalMain() {
+    var url = new URL(location.href);
+    var q = url.searchParams.get("q");
+    if (q!=null) window.query = q;
+    
     setInterval(alwaysLoadPreview,1000);
     // setInterval(fixListIndents,1000);
     setInterval(addEvents,1000);

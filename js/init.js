@@ -63,6 +63,9 @@ document.addEventListener('DOMContentLoaded', () => {
             #pane2 { min-width:25vw !important; max-width:25vw !important; }
         `;
         d$("head").appendChild(ele);
+
+        if (window.query != null)
+            d$("#search-input").value = window.query.trim();
         // DanDDinh/end
     });
 
