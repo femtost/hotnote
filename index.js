@@ -100,7 +100,8 @@ function addEvents(){
     if (ele.attr("tm-onclick-added") != null) return;
 
     ele.on("click",event=>{
-        event.target.value = "\x20";
+        if (!event.target.value.trim().startsWith("["))
+            event.target.value = "\x20";
     });
     ele.attr("tm-onclick-added","yes"); // Once only
 }
