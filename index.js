@@ -107,6 +107,10 @@ function addEvents(){
 
 // Main
 function additionalMain() {
+    var url = new URL(location.href);
+    var q = url.searchParams.get("q");
+    if (q!=null) window.query = q;
+    
     setInterval(alwaysLoadPreview,1000);
     // setInterval(fixListIndents,1000);
     setInterval(addEvents,1000);
